@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { resolveBoard, type BoardLookup, type ResolvedBoard } from "../server/board";
 import { readBoard, readTicket } from "../server/reads";
@@ -48,9 +48,6 @@ async function executable(script: string) {
   vi.stubEnv("PATH", bin);
 }
 
-beforeAll(() => {
-  expect(execFileSync("kanban-md", ["--version"], { encoding: "utf8" })).toMatch(/0\.39\./);
-});
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), "kanban-paseo-"));
   paseo = sdk([{ projectId: "project", projectRootPath: root }], { one: "project", two: "project" });
@@ -106,7 +103,7 @@ describe("canonical project board", () => {
   });
 });
 
-describe("real kanban-md 0.39.x", () => {
+describe("real kanban-md", () => {
   it("round-trips literal quotes, Unicode, leading dashes, metacharacters, and CSV tags", async () => {
     const resolved = await initialize();
     const marker = join(root, "must-not-exist");

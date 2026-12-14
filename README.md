@@ -10,8 +10,8 @@ A [Paseo](https://paseo.sh) plugin that shows a [kanban-md](https://github.com/a
 
 ## Requirements
 
-- Paseo `^0.13.2 || ^0.14.0 || ^0.15.0 || ^0.16.0`, with plugins enabled on the host.
-- kanban-md 0.39.x on the daemon's `PATH`. The plugin runs `kanban-md` by name, so it must be installed on the machine running the daemon.
+- Paseo `>=0.13.2`, with plugins enabled on the host.
+- kanban-md 0.39.x or 0.40.x on the daemon's `PATH`. The plugin runs `kanban-md` by name, so it must be installed on the machine running the daemon.
 - Git, for launching into a new worktree.
 
 ## Install
@@ -28,6 +28,8 @@ cd kanban-md-paseo
 npm ci --ignore-scripts
 paseo plugin install "$PWD"
 ```
+
+If Paseo asks **Allow plugin in this app?**, verify the host and **Kanban (kanban-md)** before choosing **Allow**. The panel and menu actions appear after approval.
 
 The plugin ID is `kanban-md`. Use `paseo plugin logs kanban-md` when something looks wrong.
 
@@ -53,7 +55,7 @@ The panel never overwrites your edits. If the ticket changed on disk, saving fai
 
 ## Development
 
-Needs Node 24 and kanban-md 0.39.x on `PATH`.
+Needs Node 24 and kanban-md 0.39.x or 0.40.x on `PATH`.
 
 ```sh
 npm ci --ignore-scripts
