@@ -17,6 +17,9 @@ export async function checkWebHost({ url, env, reloadPlugin }) {
     await page.goto(url);
     await page.waitForTimeout(3000);
     assert.deepEqual(errors, []);
+    if (await page.getByText("Kanban (kanban-md)", { exact: true }).isVisible()) {
+      await page.getByText("Allow", { exact: true }).click();
+    }
     await page.getByText("Main test workspace", { exact: true }).click();
     // Compact layouts have no panel picker or Command Center; the header button lands in Workspace actions.
     await page.setViewportSize({ width: 390, height: 844 });
@@ -71,10 +74,10 @@ export async function checkWebHost({ url, env, reloadPlugin }) {
     const prompt = "Browser reload recovery\nKeep these exact instructions.";
     await instructions.fill(prompt);
     await page.getByRole("button", { name: "Start implementation", exact: true }).click();
-    await page.getByRole("button", { name: "Open agent", exact: true }).waitFor();
-    await page.getByRole("button", { name: "Close implementation", exact: true }).click();
+    await search.waitFor({ state: "hidden" });
     await page.getByText("Main test workspace", { exact: true }).first().click();
     await search.waitFor();
+    await page.getByRole("button", { name: "Inspect launch #4", exact: true }).waitFor();
     await page.reload();
     await search.waitFor();
     await page.getByRole("button", { name: "Inspect launch #4", exact: true }).click();

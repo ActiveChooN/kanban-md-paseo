@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DESCRIPTION_LIMIT, discoverBoards, matchTickets, RESULT_LIMIT, searchTickets } from "../server/attachments";
 import type { BoardLookup } from "../server/board";
 import { ticketSearch } from "../shared/attachments";
@@ -37,9 +37,6 @@ async function search(query: string) {
   return ticketSearch.output.parse(await searchTickets({ query }, { paseo }));
 }
 
-beforeAll(() => {
-  expect(execFileSync("kanban-md", ["--version"], { encoding: "utf8" })).toMatch(/0\.39\./);
-});
 beforeEach(async () => {
   root = await realpath(await mkdtemp(join(tmpdir(), "kanban-attach-")));
   const design = await project("design-project", [

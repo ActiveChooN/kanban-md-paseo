@@ -41,6 +41,8 @@ try {
   await writeFile(join(home, "ISOLATED_TEST_HOME"), "Owned by tests/isolated-host.mjs; safe to remove after exit.\n");
   const providers = Object.fromEntries([...AGENT_PROVIDER_DEFINITIONS, ...DEV_AGENT_PROVIDER_DEFINITIONS]
     .map(({ id }) => [id, { enabled: id === "mock" }]));
+  // Paseo ships Antigravity as a plugin outside the provider manifest.
+  providers.antigravity = { enabled: false };
   await writeFile(join(home, "config.json"), JSON.stringify({
     daemon: { listen, relay: { enabled: false }, mcp: { enabled: false, injectIntoAgents: false } },
     pluginsEnabled: true, agents: { providers, metadataGeneration: { providers: [] } },
